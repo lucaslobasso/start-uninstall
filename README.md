@@ -7,7 +7,7 @@ Right-click an app in Windows 11's Start menu, click **Uninstall**, and that app
 
 There is no new menu and nothing to learn: you keep using Windows' own **Uninstall** item. The helper is a tiny background exe with no window that notices the click, works out which app it was for, closes the Settings page that Windows opened and starts the uninstaller. If it can't tell for sure which uninstaller belongs to the app, it leaves Settings open, already filtered to the app's name.
 
-**[Requirements](#requirements) · [Install](#install) · [How it works](#how-it-works) · [Limits](#limits) · [Troubleshooting](#troubleshooting) · [Uninstall](#uninstall)**
+**[How it looks](#how-it-looks) · [Requirements](#requirements) · [Install](#install) · [How it works](#how-it-works) · [Limits](#limits) · [Troubleshooting](#troubleshooting) · [Uninstall](#uninstall)**
 
 ## What you get
 
@@ -21,6 +21,16 @@ There is no new menu and nothing to learn: you keep using Windows' own **Uninsta
 - **Tiny.** A ~2.7 MB native exe (.NET Native AOT, raw COM UI Automation, no UI framework, no window): about 9 MB private memory.
 - **Idle means idle.** No polling: it listens to UI Automation events (focus changes, invokes, windows opening) and only does work after an **Uninstall** click.
 - **Never guesses silently.** An uninstaller is started only for a single, clear match in the registry's uninstall list, and only after Settings actually opened (that is how Windows answers the click). Every decision is written to a log.
+
+## How it looks
+
+![Start search with the right-click menu open on a test app: Run as administrator, Open file location, Pin to Start, Pin to taskbar, Uninstall](docs/context-menu.png)
+
+*Windows' own menu, unchanged: you click **Uninstall**.*
+
+![The test app's own uninstaller window asking for confirmation](docs/uninstaller.png)
+
+*A moment later the app's real uninstaller opens (here a harmless test app; the screenshots come from the scripts in [tools/screenshots](tools/screenshots)).*
 
 ## Requirements
 
